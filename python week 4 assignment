@@ -1,0 +1,29 @@
+def main():
+    filename = input("Enter the filename to read: ")
+
+    try:
+        with open(filename, "r") as infile:
+            content = infile.readlines()
+
+        # Example modifications (you can swap these out):
+        modified_content = []
+        for i, line in enumerate(content, start=1):
+            # Add line numbers + uppercase
+            modified_content.append(f"{i}: {line.strip().upper()}\n")
+
+        new_filename = "modified_" + filename
+        with open(new_filename, "w") as outfile:
+            outfile.writelines(modified_content)
+
+        print(f"Modified file saved as '{new_filename}'.")
+
+    except FileNotFoundError:
+        print("Error: File not found.")
+    except PermissionError:
+        print("Error: No permission to read this file.")
+    except Exception as e:
+        print(f"Error: {e}")
+
+
+if __name__ == "__main__":
+    main()
